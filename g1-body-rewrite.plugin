@@ -1,11 +1,21 @@
-#!name=Google One Body Rewrite
-#!desc=替换 one.google.com/ai? 响应正文中的 Google One 商品 ID
+#!name=Google One SKU 改写（Loon · 基线 G1 ACQ Plus v9.6.0）
+#!desc=把 one.google.com 方案页下发的老商品编号改写成低价隐藏编号：内建默认 0.05折/$0.29 开 Pro 5TB（g1.ios.20tb.m.v2 → com.google.gemini.2tb.ai.m.3month_ip_99p）；内置模板可一键切土区真 Ultra 老定价等档位（已失效档位在页面上划线标注）；附 iOS 实时抓包日志与 TXT 导出（https://one.google.com/g1-sku-report）。脚本基线来自 Dgkncn/g1-acq-plus v9.6.0。
+#!author=ka1er
+#!homepage=https://github.com/ka1er/loon-g1-body-rewrite
+#!system=ios
+#!tag=Google One,SKU,改写
 
-[Rewrite]
-# g1.ios.30tb.ai.pro.m -> g1.ai.ultra.3months_ip_90p.acq
-response if ${url} ~= /^https:\/\/one\.google\.com\/ai\?/ then response.body.replace(/g1\.ios\.30tb\.ai\.pro\.m/, "g1.ai.ultra.3months_ip_90p.acq")
-# g1.ios.20tb.m.v2 -> g1.20tb.3months_ip_90p.acq
-response if ${url} ~= /^https:\/\/one\.google\.com\/ai\?/ then response.body.replace(/g1\.ios\.20tb\.m\.v2/, "g1.20tb.3months_ip_90p.acq")
+[Rule]
+# 拦截 UDP 443，促使支持回退的 HTTP/3 请求改走 TCP。
+# 少了这一步，Google 的 QUIC 流量无法被 MitM 解密，改写会静默失效。
+# 只想影响 Google 域名可换成：AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,google.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
-[MITM]
+[Script]
+# 方案页响应改写 + 抓包日志
+http-response ^https:\/\/one\.google\.com\/ script-path=https://raw.githubusercontent.com/ka1er/loon-g1-body-rewrite/main/g1-acq.js,requires-body=true,timeout=20,tag=g1-acq,enable=true
+# 本机控制台：https://one.google.com/g1-sku-report
+http-request ^https:\/\/one\.google\.com\/g1-sku-report\/?(?:\?.*)?$ script-path=https://raw.githubusercontent.com/ka1er/loon-g1-body-rewrite/main/g1-sku-report.js,requires-body=true,timeout=20,tag=g1-sku-report,enable=true
+
+[Mitm]
 hostname = one.google.com
