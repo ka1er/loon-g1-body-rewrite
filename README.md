@@ -15,10 +15,10 @@ Loon 插件：改写 `one.google.com` 方案页下发的 Google One / Gemini 商
 1. Loon → 底部「插件」→ 右上角 `+` → 粘贴：
 
    ```text
-   https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/g1-body-rewrite.plugin
+   https://raw.githubusercontent.com/ka1er/loon-g1-body-rewrite/main/g1-body-rewrite.plugin
    ```
 
-   `raw.githubusercontent.com` 能通的话也可以直接用 `https://raw.githubusercontent.com/ka1er/loon-g1-body-rewrite/main/g1-body-rewrite.plugin`。
+   插件本体走仓库 raw 地址（Loon 拉这个地址正常）；插件里的两个脚本走 jsDelivr，原因见下。
 
 2. 开 MitM：Loon →「设置」→「MitM」→ 打开 MitM 开关 → 生成并安装证书 → 到 **系统设置 → 通用 → 关于本机 → 证书信任设置** 里把 Loon 证书打开。
 3. 「插件」页确认本插件为启用状态。
