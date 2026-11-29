@@ -11,7 +11,7 @@ const PLUGIN = fs.readFileSync(path.join(root, "g1-body-rewrite.plugin"), "utf8"
 const ACQ = fs.readFileSync(path.join(root, "g1-acq.js"), "utf8");
 const REPORT = fs.readFileSync(path.join(root, "g1-sku-report.js"), "utf8");
 
-const RAW = "https://raw.githubusercontent.com/ka1er/loon-g1-body-rewrite/main/";
+const CDN = "https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/";
 const REPORT_URL = "https://one.google.com/g1-sku-report";
 const ULTRA_TWENTY = "g1.ios.20tb.m.v2";
 const ULTRA_THIRTY = "g1.ios.30tb.ai.pro.m";
@@ -75,8 +75,8 @@ test("plugin declares Loon sections and self-hosted scripts", () => {
   assert.match(PLUGIN, /^\[Script\]$/m);
   assert.match(PLUGIN, /^\[Mitm\]$/m);
   assert.match(PLUGIN, /^hostname\s*=\s*one\.google\.com$/m);
-  assert.ok(PLUGIN.includes("script-path=" + RAW + "g1-acq.js"));
-  assert.ok(PLUGIN.includes("script-path=" + RAW + "g1-sku-report.js"));
+  assert.ok(PLUGIN.includes("script-path=" + CDN + "g1-acq.js"));
+  assert.ok(PLUGIN.includes("script-path=" + CDN + "g1-sku-report.js"));
   assert.match(PLUGIN, /requires-body=true/);
   assert.match(PLUGIN, /AND,\(\(PROTOCOL,UDP\),\(DEST-PORT,443\)\),REJECT$/m);
   // Loon has no REJECT-NO-DROP policy, and the legacy [Rewrite] block must be gone.

@@ -12,10 +12,11 @@
 AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Script]
+# 脚本走 jsDelivr 镜像：raw.githubusercontent.com 在国内常超时（Loon 会显示「资源异常」）。
 # 方案页响应改写 + 抓包日志
-http-response ^https:\/\/one\.google\.com\/ script-path=https://raw.githubusercontent.com/ka1er/loon-g1-body-rewrite/main/g1-acq.js,requires-body=true,timeout=20,tag=g1-acq,enable=true
+http-response ^https:\/\/one\.google\.com\/ script-path=https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/g1-acq.js,requires-body=true,timeout=20,tag=g1-acq,enable=true
 # 本机控制台：https://one.google.com/g1-sku-report
-http-request ^https:\/\/one\.google\.com\/g1-sku-report\/?(?:\?.*)?$ script-path=https://raw.githubusercontent.com/ka1er/loon-g1-body-rewrite/main/g1-sku-report.js,requires-body=true,timeout=20,tag=g1-sku-report,enable=true
+http-request ^https:\/\/one\.google\.com\/g1-sku-report\/?(?:\?.*)?$ script-path=https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/g1-sku-report.js,requires-body=true,timeout=20,tag=g1-sku-report,enable=true
 
 [Mitm]
 hostname = one.google.com
