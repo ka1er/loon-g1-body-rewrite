@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="376" viewBox="0 0 1200 376"
+     role="img" aria-labelledby="title desc">
+  <title id="title">loon-g1-body-rewrite 工作管线图</title>
+  <desc id="desc">展示 Loon 插件的四部分协作流程：第一步拦截 UDP 443 逼回 TCP 并 MitM 解密 one.google.com；第二步由 g1-acq.js 全量采集原始 SKU 并记日志，仅对方案页路径改写；第三步按精确优先、前缀次之执行单次替换并返回新正文给 Apple 收银台；底部展示 $persistentStore 本机存储与 g1-sku-report.js 控制台的双向配置与日志导出。</desc>
+
+  <!-- Canvas background with crisp dark-mode border -->
+  <rect x="1" y="1" width="1198" height="374" rx="22" fill="#0B1018" stroke="#263244" stroke-width="2"/>
+
+  <!-- Header bar -->
+  <g id="header">
+    <text x="44" y="48"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif"
+          font-size="22" font-weight="700" fill="#F1F5F9">Loon MitM 响应改写与本机控制台管线</text>
+
+    <circle cx="814" cy="41" r="5" fill="#F59E0B"/>
+    <text x="826" y="47"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="16" font-weight="500" fill="#FBBF24">原始载荷 / 采集</text>
+
+    <circle cx="984" cy="41" r="5" fill="#22C55E"/>
+    <text x="996" y="47"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="16" font-weight="500" fill="#4ADE80">改写输出 / 控制台</text>
+  </g>
+
+  <!-- Stage 1: Loon MitM & QUIC Fallback -->
+  <g id="stage-1" transform="translate(44 72)">
+    <rect x="0" y="0" width="340" height="160" rx="14" fill="#111824" stroke="#263244" stroke-width="1.5"/>
+    <rect x="20" y="18" width="40" height="26" rx="6" fill="#1A2436" stroke="#2B3B52" stroke-width="1"/>
+    <text x="40" y="37" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="16" font-weight="700" fill="#94A3B8">01</text>
+    <text x="72" y="38"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="20" font-weight="700" fill="#F1F5F9">Loon 流量接管</text>
+
+    <text x="20" y="78"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="18" fill="#CBD5E1">拒绝 UDP/443，逼 HTTP/3 回 TCP</text>
+    <text x="20" y="109"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="18" fill="#CBD5E1">MitM 解密 one.google.com</text>
+    <text x="20" y="142"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="16" font-weight="600" fill="#F59E0B"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">[Rule] + [Mitm]</tspan> · HTTPS 明文</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <g id="arrow-1-2">
+    <line x1="390" y1="152" x2="422" y2="152" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M415 145 L425 152 L415 159" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Stage 2: Response Intercept Script -->
+  <g id="stage-2" transform="translate(430 72)">
+    <rect x="0" y="0" width="340" height="160" rx="14" fill="#13161C" stroke="#784B0E" stroke-width="1.5"/>
+    <rect x="20" y="18" width="40" height="26" rx="6" fill="#291D0B" stroke="#784B0E" stroke-width="1"/>
+    <text x="40" y="37" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="16" font-weight="700" fill="#F59E0B">02</text>
+    <text x="72" y="38"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="20" font-weight="700" fill="#F1F5F9">g1-acq.js</text>
+
+    <text x="20" y="78"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="18" fill="#CBD5E1">全量扫描原始 SKU 并记日志</text>
+    <text x="20" y="109"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="18" fill="#CBD5E1">仅改写 /ai /plans 等方案页</text>
+    <text x="20" y="142"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="16" font-weight="600" fill="#FBBF24">非目标 RPC 只采样 · 绝不改写</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <g id="arrow-2-3">
+    <line x1="776" y1="152" x2="808" y2="152" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M801 145 L811 152 L801 159" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Stage 3: Rewrite & Checkout -->
+  <g id="stage-3" transform="translate(816 72)">
+    <rect x="0" y="0" width="340" height="160" rx="14" fill="#0B1C14" stroke="#166534" stroke-width="1.5"/>
+    <rect x="20" y="18" width="40" height="26" rx="6" fill="#0C2618" stroke="#166534" stroke-width="1"/>
+    <text x="40" y="37" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="16" font-weight="700" fill="#22C55E">03</text>
+    <text x="72" y="38"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="20" font-weight="700" fill="#F1F5F9">SKU 改写与报价</text>
+
+    <text x="20" y="78"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="18" fill="#CBD5E1">精确匹配优先，次选最长前缀</text>
+    <text x="20" y="109"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="18" fill="#CBD5E1">命中返回新正文，唤起目标报价</text>
+    <text x="20" y="142"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="16" font-weight="600" fill="#4ADE80">词边界保护 · 单次替换不串联</text>
+  </g>
+
+  <!-- Bidirectional arrows between Stage 2 and Local Store / Console -->
+  <g id="store-links">
+    <!-- Down arrow: write logs & scan -->
+    <line x1="532" y1="236" x2="532" y2="266" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M525 259 L532 269 L539 259" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="514" y="258" text-anchor="end"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="16" font-weight="500" fill="#FBBF24">写入抓包与执行记录</text>
+
+    <!-- Up arrow: read mapping rules -->
+    <line x1="668" y1="270" x2="668" y2="240" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M661 247 L668 237 L675 247" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="686" y="258" text-anchor="start"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="16" font-weight="500" fill="#4ADE80">读取本地映射配置</text>
+  </g>
+
+  <!-- Bottom bar: $persistentStore & Local Safari Console -->
+  <g id="local-console" transform="translate(44 274)">
+    <rect x="0" y="0" width="1112" height="78" rx="14" fill="#111824" stroke="#263244" stroke-width="1.5"/>
+
+    <!-- Left half: persistentStore keys -->
+    <text x="22" y="32"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="18" font-weight="700" fill="#F1F5F9">$persistentStore</text>
+    <text x="210" y="32"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="16" fill="#94A3B8">本机共享存储（乐观锁校验）</text>
+    <text x="22" y="61"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="16" fill="#94A3B8">mapping.v1 · scan.v1 · test.v1 · debug.v1</text>
+
+    <!-- Vertical separator -->
+    <line x1="488" y1="14" x2="488" y2="64" stroke="#263244" stroke-width="1.5"/>
+
+    <!-- Right half: g1-sku-report.js console -->
+    <text x="514" y="32"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="18" font-weight="700" fill="#4ADE80">g1-sku-report.js</text>
+    <rect x="702" y="13" width="290" height="26" rx="6" fill="#0D1420" stroke="#263244" stroke-width="1"/>
+    <text x="847" y="31" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="16" fill="#CBD5E1">one.google.com/g1-sku-report</text>
+    <text x="514" y="61"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+          font-size="16" fill="#CBD5E1">一键切模板 · 自定义 ≤30 条 · 近 25 条日志 · 导出 TXT / JSON</text>
+  </g>
+</svg>

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="390" viewBox="0 0 1200 390"
+     role="img" aria-labelledby="title desc">
+  <title id="title">loon-g1-body-rewrite — Loon 插件：Google One / Gemini 方案页 SKU 响应改写</title>
+  <desc id="desc">技术终端风项目主图：左侧展示 loon-g1-body-rewrite 定位、基线版本 v9.6.0-loon 与本机控制台特性；右侧展示 one.google.com/ai 响应体拦截前后 SKU 改写对照卡片，原始 SKU g1.ios.20tb.m.v2 经 g1-acq.js 改写为 com.google.gemini.2tb.ai.m.3month_ip_99p。</desc>
+
+  <!-- Canvas background with crisp border visible on both GitHub Light and Dark (#0d1117) -->
+  <rect x="1" y="1" width="1198" height="388" rx="22" fill="#0B1018" stroke="#263244" stroke-width="2"/>
+
+  <!-- Left column: Identity & Value (aligned top=38, bottom=354 with right inspector card) -->
+  <g id="identity" transform="translate(48 38)">
+    <!-- Category pill -->
+    <rect x="0" y="0" width="332" height="34" rx="9" fill="#111824" stroke="#263244" stroke-width="1.5"/>
+    <circle cx="18" cy="17" r="5" fill="#22C55E"/>
+    <text x="32" y="23"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="16" font-weight="600" fill="#94A3B8" letter-spacing="0.3">LOON PLUGIN · HTTP BODY MITM</text>
+
+    <!-- Repository name -->
+    <text x="0" y="102"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif"
+          font-size="44" font-weight="700" fill="#F1F5F9" letter-spacing="-0.6">loon-g1-body-rewrite</text>
+
+    <!-- Concrete value proposition -->
+    <text x="0" y="152"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif"
+          font-size="22" font-weight="500" fill="#CBD5E1">改写 one.google.com 方案页下发 SKU</text>
+    <text x="0" y="188"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif"
+          font-size="22" font-weight="500" fill="#94A3B8">附 Safari 本机控制台、实时抓包与 TXT 导出</text>
+
+    <!-- Three concise spec cards (bottom y = 38 + 244 + 72 = 354, locked to right card bottom) -->
+    <g transform="translate(0 244)">
+      <rect x="0" y="0" width="164" height="72" rx="12" fill="#111824" stroke="#263244" stroke-width="1.5"/>
+      <text x="16" y="28"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+            font-size="16" fill="#8B9BB4">脚本版本</text>
+      <text x="16" y="56"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+            font-size="18" font-weight="600" fill="#F1F5F9">v9.6.0-loon</text>
+
+      <rect x="176" y="0" width="144" height="72" rx="12" fill="#111824" stroke="#263244" stroke-width="1.5"/>
+      <text x="192" y="28"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+            font-size="16" fill="#8B9BB4">自定义规则</text>
+      <text x="192" y="56"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+            font-size="18" font-weight="600" fill="#F1F5F9">最多 30 条</text>
+
+      <rect x="332" y="0" width="144" height="72" rx="12" fill="#111824" stroke="#263244" stroke-width="1.5"/>
+      <text x="348" y="28"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+            font-size="16" fill="#8B9BB4">本地控制台</text>
+      <text x="348" y="56"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+            font-size="18" font-weight="600" fill="#4ADE80">一键切模板</text>
+    </g>
+  </g>
+
+  <!-- Right column: HTTP Response Body Inspector & SKU Rewrite Diff -->
+  <g id="inspector-diff" transform="translate(556 36)">
+    <!-- Outer inspector container -->
+    <rect x="0" y="0" width="596" height="318" rx="16" fill="#111824" stroke="#263244" stroke-width="1.5"/>
+
+    <!-- Top HTTP header strip -->
+    <line x1="1" y1="50" x2="595" y2="50" stroke="#1F2B3D" stroke-width="1.5"/>
+    <rect x="18" y="11" width="84" height="28" rx="7" fill="#0C2618" stroke="#166534" stroke-width="1.2"/>
+    <text x="60" y="30" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="16" font-weight="700" fill="#22C55E">200 OK</text>
+
+    <text x="116" y="31"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="18" font-weight="600" fill="#E2E8F0">one.google.com/ai</text>
+
+    <rect x="462" y="11" width="116" height="28" rx="7" fill="#172234" stroke="#2B3B52" stroke-width="1.2"/>
+    <text x="520" y="30" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="16" font-weight="600" fill="#94A3B8">BODY DIFF</text>
+
+    <!-- BEFORE panel: Original SKU (Amber) -->
+    <g transform="translate(20 66)">
+      <rect x="0" y="0" width="556" height="90" rx="12" fill="#1A140B" stroke="#784B0E" stroke-width="1.5"/>
+      <rect x="4" y="10" width="4" height="70" rx="2" fill="#F59E0B"/>
+
+      <text x="22" y="32"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+            font-size="18" font-weight="700" fill="#F59E0B">− 原始下发 SKU</text>
+      <text x="536" y="31" text-anchor="end"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+            font-size="16" font-weight="500" fill="#D9A043">Ultra 5x (20TB) 槽位</text>
+
+      <text x="22" y="68"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+            font-size="20" font-weight="600" fill="#FCD34D">&quot;g1.ios.20tb.m.v2&quot;</text>
+    </g>
+
+    <!-- Transform connector -->
+    <g transform="translate(46 160)">
+      <line x1="12" y1="2" x2="12" y2="36" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M5 30 L12 39 L19 30" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="34" y="26"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+            font-size="16" font-weight="500" fill="#94A3B8"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#CBD5E1">g1-acq.js</tspan> · 词边界精确匹配 · 单次替换不串联</text>
+    </g>
+
+    <!-- AFTER panel: Rewritten SKU (Emerald) -->
+    <g transform="translate(20 206)">
+      <rect x="0" y="0" width="556" height="92" rx="12" fill="#0B1F15" stroke="#166534" stroke-width="1.5"/>
+      <rect x="4" y="10" width="4" height="72" rx="2" fill="#22C55E"/>
+
+      <text x="22" y="32"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+            font-size="18" font-weight="700" fill="#22C55E">+ 改写后 SKU</text>
+      <text x="536" y="31" text-anchor="end"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+            font-size="16" font-weight="500" fill="#6EE7B7">默认 99% OFF · Pro 5TB</text>
+
+      <text x="22" y="70"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+            font-size="20" font-weight="600" fill="#4ADE80">&quot;com.google.gemini.2tb.ai.m.3month_ip_99p&quot;</text>
+    </g>
+  </g>
+</svg>
