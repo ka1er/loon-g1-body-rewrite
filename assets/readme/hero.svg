@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      width="1200" height="390" viewBox="0 0 1200 390"
      role="img" aria-labelledby="title desc">
-  <title id="title">loon-g1-body-rewrite — Loon 单条固定 SKU 改写插件</title>
-  <desc id="desc">Loon 在 one.google.com/ai 方案页中，将 g1.ios.20tb.m.v2 精确替换为 com.google.GoogleMobile.30tb.m；不含模板选择和管理页面。</desc>
+  <title id="title">loon-g1-body-rewrite — Loon SKU 选择改写插件</title>
+  <desc id="desc">Loon 在 one.google.com/ai 方案页中，将 g1.ios.20tb.m.v2 精确替换为插件设置中选择的目标 SKU。</desc>
 
   <!-- Canvas background with crisp border visible on both GitHub Light and Dark (#0d1117) -->
   <rect x="1" y="1" width="1198" height="388" rx="22" fill="#0B1018" stroke="#263244" stroke-width="2"/>
@@ -14,7 +14,7 @@
     <circle cx="18" cy="17" r="5" fill="#22C55E"/>
     <text x="32" y="23"
           font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-          font-size="16" font-weight="600" fill="#94A3B8" letter-spacing="0.3">LOON PLUGIN · FIXED SKU</text>
+          font-size="16" font-weight="600" fill="#94A3B8" letter-spacing="0.3">LOON PLUGIN · SKU SELECTOR</text>
 
     <!-- Repository name -->
     <text x="0" y="102"
@@ -24,10 +24,10 @@
     <!-- Concrete value proposition -->
     <text x="0" y="152"
           font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif"
-          font-size="22" font-weight="500" fill="#CBD5E1">只改写一个 Google 方案 SKU</text>
+          font-size="22" font-weight="500" fill="#CBD5E1">一个旧 SKU · 五个目标可选</text>
     <text x="0" y="188"
           font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif"
-          font-size="22" font-weight="500" fill="#94A3B8">无需控制台 · 无需选择模板</text>
+          font-size="22" font-weight="500" fill="#94A3B8">在 Loon 插件设置中选择</text>
 
     <!-- Three concise spec cards (bottom y = 38 + 244 + 72 = 354, locked to right card bottom) -->
     <g transform="translate(0 244)">
@@ -42,18 +42,18 @@
       <rect x="176" y="0" width="144" height="72" rx="12" fill="#111824" stroke="#263244" stroke-width="1.5"/>
       <text x="192" y="28"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="16" fill="#8B9BB4">固定规则</text>
+            font-size="16" fill="#8B9BB4">目标选项</text>
       <text x="192" y="56"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="18" font-weight="600" fill="#F1F5F9">仅 1 条</text>
+            font-size="18" font-weight="600" fill="#F1F5F9">5 个可选</text>
 
       <rect x="332" y="0" width="144" height="72" rx="12" fill="#111824" stroke="#263244" stroke-width="1.5"/>
       <text x="348" y="28"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="16" fill="#8B9BB4">操作方式</text>
+            font-size="16" fill="#8B9BB4">默认选项</text>
       <text x="348" y="56"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="18" font-weight="600" fill="#4ADE80">启用插件即可</text>
+            font-size="18" font-weight="600" fill="#4ADE80">GoogleMobile</text>
     </g>
   </g>
 
@@ -114,7 +114,7 @@
             font-size="18" font-weight="700" fill="#22C55E">+ 改写后 SKU</text>
       <text x="536" y="31" text-anchor="end"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-          font-size="16" font-weight="500" fill="#6EE7B7">截图指定目标 SKU</text>
+          font-size="16" font-weight="500" fill="#6EE7B7">插件设置当前选择</text>
 
       <text x="22" y="70"
             font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"

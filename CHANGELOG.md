@@ -1,5 +1,5 @@
 ## [Unreleased]
 
 ### 调整
-- 插件精简为单条固定映射：`g1.ios.20tb.m.v2` → `com.google.GoogleMobile.30tb.m`。
-- 移除模板选择、映射管理和控制台入口。
+- 插件设置新增五选一 SKU 下拉框，默认目标为 `com.google.GoogleMobile.30tb.m`。
+- 更新为 Loon 3.5.1（983）新版 Script 语法，并将所选 SKU 参数传给响应脚本。

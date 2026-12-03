@@ -1,9 +1,13 @@
-#!name=Google 订阅 SKU 固定改写
-#!desc=固定将 one.google.com/ai 响应中的 g1.ios.20tb.m.v2 替换为 com.google.GoogleMobile.30tb.m；无需选择模板或打开管理页面。
+#!name=Google 订阅 SKU 改写
+#!desc=在插件设置中选择一个目标 SKU，并将 one.google.com/ai 响应里的 g1.ios.20tb.m.v2 替换为该 SKU。
 #!author=ka1er
 #!homepage=https://github.com/ka1er/loon-g1-body-rewrite
 #!system=ios
+#!loon_version=3.5.1(983)
 #!tag=Google One,SKU,改写
+
+[Argument]
+sku = select,"com.google.GoogleMobile.30tb.m","com.google.chrome.ios.30tb.m","com.google.Gmail.30tb.m","com.google.Maps.30tb.m","com.google.calendar.30tb.m",tag=目标 SKU,desc=选择要替换写入的 SKU
 
 [Rule]
 # 拦截 UDP 443，促使支持回退的 HTTP/3 请求改走 TCP。
@@ -12,9 +16,8 @@
 AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Script]
-# 脚本走 jsDelivr 镜像：raw.githubusercontent.com 在国内常超时（Loon 会显示「资源异常」）。
-# 只改写 Google 方案页中的一个指定 SKU，不提供模板或管理页面
-http-response ^https:\/\/one\.google\.com\/(?:u\/\d+\/)?ai(?:[?#]|$) script-path=https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/g1-acq.js,requires-body=true,timeout=20,tag=g1-acq-fixed-sku,enable=true
+# 脚本使用 jsDelivr 镜像，避免 raw.githubusercontent.com 在部分网络下超时。
+response if ${url} ~= /^https:\/\/one\.google\.com\/(?:u\/\d+\/)?ai(?:[?#]|$)/i then script("https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/g1-acq.js", {${sku}}) with requires_body=true, timeout=20, tag="g1-acq-select-sku"
 
 [Mitm]
 hostname = one.google.com
