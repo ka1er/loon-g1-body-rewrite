@@ -1,5 +1,5 @@
-#!name=Google One SKU 改写（Loon · 基线 G1 ACQ Plus v9.6.0）
-#!desc=把 one.google.com 方案页下发的老商品编号改写成低价隐藏编号：内建默认 0.05折/$0.29 开 Pro 5TB（g1.ios.20tb.m.v2 → com.google.gemini.2tb.ai.m.3month_ip_99p）；内置模板可一键切土区真 Ultra 老定价等档位（已失效档位在页面上划线标注）；附 iOS 实时抓包日志与 TXT 导出（https://one.google.com/g1-sku-report）。脚本基线来自 Dgkncn/g1-acq-plus v9.6.0。
+#!name=Google 订阅 SKU 固定改写
+#!desc=固定将 one.google.com/ai 响应中的 g1.ios.20tb.m.v2 替换为 com.google.GoogleMobile.30tb.m；无需选择模板或打开管理页面。
 #!author=ka1er
 #!homepage=https://github.com/ka1er/loon-g1-body-rewrite
 #!system=ios
@@ -13,10 +13,8 @@ AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Script]
 # 脚本走 jsDelivr 镜像：raw.githubusercontent.com 在国内常超时（Loon 会显示「资源异常」）。
-# 方案页响应改写 + 抓包日志
-http-response ^https:\/\/one\.google\.com\/ script-path=https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/g1-acq.js,requires-body=true,timeout=20,tag=g1-acq,enable=true
-# 本机控制台：https://one.google.com/g1-sku-report
-http-request ^https:\/\/one\.google\.com\/g1-sku-report\/?(?:\?.*)?$ script-path=https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/g1-sku-report.js,requires-body=true,timeout=20,tag=g1-sku-report,enable=true
+# 只改写 Google 方案页中的一个指定 SKU，不提供模板或管理页面
+http-response ^https:\/\/one\.google\.com\/(?:u\/\d+\/)?ai(?:[?#]|$) script-path=https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/g1-acq.js,requires-body=true,timeout=20,tag=g1-acq-fixed-sku,enable=true
 
 [Mitm]
 hostname = one.google.com

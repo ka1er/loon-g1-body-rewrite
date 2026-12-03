@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      width="1200" height="390" viewBox="0 0 1200 390"
      role="img" aria-labelledby="title desc">
-  <title id="title">loon-g1-body-rewrite — Loon 插件：Google One / Gemini 方案页 SKU 响应改写</title>
-  <desc id="desc">技术终端风项目主图：左侧展示 loon-g1-body-rewrite 定位、基线版本 v9.6.0-loon 与本机控制台特性；右侧展示 one.google.com/ai 响应体拦截前后 SKU 改写对照卡片，原始 SKU g1.ios.20tb.m.v2 经 g1-acq.js 改写为 com.google.gemini.2tb.ai.m.3month_ip_99p。</desc>
+  <title id="title">loon-g1-body-rewrite — Loon 单条固定 SKU 改写插件</title>
+  <desc id="desc">Loon 在 one.google.com/ai 方案页中，将 g1.ios.20tb.m.v2 精确替换为 com.google.GoogleMobile.30tb.m；不含模板选择和管理页面。</desc>
 
   <!-- Canvas background with crisp border visible on both GitHub Light and Dark (#0d1117) -->
   <rect x="1" y="1" width="1198" height="388" rx="22" fill="#0B1018" stroke="#263244" stroke-width="2"/>
@@ -14,7 +14,7 @@
     <circle cx="18" cy="17" r="5" fill="#22C55E"/>
     <text x="32" y="23"
           font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-          font-size="16" font-weight="600" fill="#94A3B8" letter-spacing="0.3">LOON PLUGIN · HTTP BODY MITM</text>
+          font-size="16" font-weight="600" fill="#94A3B8" letter-spacing="0.3">LOON PLUGIN · FIXED SKU</text>
 
     <!-- Repository name -->
     <text x="0" y="102"
@@ -24,36 +24,36 @@
     <!-- Concrete value proposition -->
     <text x="0" y="152"
           font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif"
-          font-size="22" font-weight="500" fill="#CBD5E1">改写 one.google.com 方案页下发 SKU</text>
+          font-size="22" font-weight="500" fill="#CBD5E1">只改写一个 Google 方案 SKU</text>
     <text x="0" y="188"
           font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif"
-          font-size="22" font-weight="500" fill="#94A3B8">附 Safari 本机控制台、实时抓包与 TXT 导出</text>
+          font-size="22" font-weight="500" fill="#94A3B8">无需控制台 · 无需选择模板</text>
 
     <!-- Three concise spec cards (bottom y = 38 + 244 + 72 = 354, locked to right card bottom) -->
     <g transform="translate(0 244)">
       <rect x="0" y="0" width="164" height="72" rx="12" fill="#111824" stroke="#263244" stroke-width="1.5"/>
       <text x="16" y="28"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="16" fill="#8B9BB4">脚本版本</text>
+            font-size="16" fill="#8B9BB4">匹配方式</text>
       <text x="16" y="56"
             font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-            font-size="18" font-weight="600" fill="#F1F5F9">v9.6.0-loon</text>
+            font-size="18" font-weight="600" fill="#F1F5F9">精确匹配</text>
 
       <rect x="176" y="0" width="144" height="72" rx="12" fill="#111824" stroke="#263244" stroke-width="1.5"/>
       <text x="192" y="28"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="16" fill="#8B9BB4">自定义规则</text>
+            font-size="16" fill="#8B9BB4">固定规则</text>
       <text x="192" y="56"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="18" font-weight="600" fill="#F1F5F9">最多 30 条</text>
+            font-size="18" font-weight="600" fill="#F1F5F9">仅 1 条</text>
 
       <rect x="332" y="0" width="144" height="72" rx="12" fill="#111824" stroke="#263244" stroke-width="1.5"/>
       <text x="348" y="28"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="16" fill="#8B9BB4">本地控制台</text>
+            font-size="16" fill="#8B9BB4">操作方式</text>
       <text x="348" y="56"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="18" font-weight="600" fill="#4ADE80">一键切模板</text>
+            font-size="18" font-weight="600" fill="#4ADE80">启用插件即可</text>
     </g>
   </g>
 
@@ -114,11 +114,11 @@
             font-size="18" font-weight="700" fill="#22C55E">+ 改写后 SKU</text>
       <text x="536" y="31" text-anchor="end"
             font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
-            font-size="16" font-weight="500" fill="#6EE7B7">默认 99% OFF · Pro 5TB</text>
+          font-size="16" font-weight="500" fill="#6EE7B7">截图指定目标 SKU</text>
 
       <text x="22" y="70"
             font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-            font-size="20" font-weight="600" fill="#4ADE80">&quot;com.google.gemini.2tb.ai.m.3month_ip_99p&quot;</text>
+            font-size="20" font-weight="600" fill="#4ADE80">&quot;com.google.GoogleMobile.30tb.m&quot;</text>
     </g>
   </g>
 </svg>
