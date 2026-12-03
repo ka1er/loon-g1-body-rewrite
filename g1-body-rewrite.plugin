@@ -17,7 +17,7 @@ AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Script]
 # 脚本使用 jsDelivr 镜像，避免 raw.githubusercontent.com 在部分网络下超时。
-response if ${url} ~= /^https:\/\/one\.google\.com\/(?:u\/\d+\/)?ai(?:[?#]|$)/i then script("https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/g1-acq.js", {${sku}}) with requires_body=true, timeout=20, tag="g1-acq-select-sku"
+response if ${url} ~= /^https:\/\/one\.google\.com\/(?:u\/\d+\/)?ai(?:[?#]|$)/i then script("https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@105b5266896c6b8fb1df8a6c3624793ecaab7d59/g1-acq.js", {${sku}}) with requires_body=true, timeout=20, tag="g1-acq-select-sku"
 
 [Mitm]
 hostname = one.google.com

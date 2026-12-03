@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, "..");
 const PLUGIN = fs.readFileSync(path.join(root, "g1-body-rewrite.plugin"), "utf8");
 const SCRIPT = fs.readFileSync(path.join(root, "g1-acq.js"), "utf8");
 
-const CDN = "https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@main/";
+const CDN = "https://cdn.jsdelivr.net/gh/ka1er/loon-g1-body-rewrite@105b5266896c6b8fb1df8a6c3624793ecaab7d59/";
 const SOURCE = "g1.ios.20tb.m.v2";
 const TARGETS = [
   "com.google.GoogleMobile.30tb.m",
